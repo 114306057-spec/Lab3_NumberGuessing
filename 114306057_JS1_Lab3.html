@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>114306057_Number Guessing Game</title>
+</head>
+
+<body>
+    <h1>114306057_Number Guessing Game</h1>
+
+    <div id="resultArea"></div>
+
+    <script>
+        var answer = Math.floor(Math.random() * 100) + 1;
+
+        var chances = 7;
+
+        var min = 1;
+        var max = 100;
+
+        while (chances > 0) {
+
+            var input = window.prompt(
+                "請輸入一個數字 (" + min + " ~ " + max + ")\n" +
+                "剩餘次數：" + chances
+            );
+
+            if (input === null || input.trim() === "") {
+                alert("不能是空的，請重新輸入！");
+                continue;
+            }
+
+            if (isNaN(input)) {
+                alert("請輸入有效的數字！");
+                continue;
+            }
+
+            var guess = Number(input);
+
+            if (guess < 1 || guess > 100) {
+                alert("超出範圍！請輸入 1~100 之間的數字！");
+                continue;
+            }
+
+            if (guess === answer) {
+                alert("恭喜答對了！");
+                document.getElementById("resultArea").innerHTML =
+                    '<img src="correct.jpg" width="300">';
+                break;
+            } else if (guess > answer) {
+                alert("太大了！");
+                max = guess - 1; 
+            } else {
+                alert("太小了！");
+                min = guess + 1; 
+            }
+
+            chances = chances - 1; 
+        }
+
+        if (chances === 0) {
+            alert("可惜！你已經用完所有次數。\n正確答案是：" + answer);
+            document.getElementById("resultArea").innerHTML =
+                '<img src="wrong.jpg" width="300">';
+        }
+    </script>
+
+</body>
+</html>
